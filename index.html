@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка настроек сервера</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><h1>Проверка настроек сервера</h1></header>
+    <label for="source">Содержимое .env</label>
+    <textarea id="source" spellcheck="false" rows="8"></textarea>
+    <div class="actions">
+      <button id="sample">Вставить тестовый .env</button>
+      <button id="inspect">Проверить конфиг</button>
+      <button id="build">Сформировать .env.example</button>
+    </div>
+    <section>
+      <div class="summary"><p id="stats" aria-live="polite"></p><label><input id="errors" type="checkbox"> Только ошибки</label></div>
+      <div class="scroll"><table><thead><tr><th>Строка</th><th>Ключ</th><th>Значение</th><th>Статус проверки</th></tr></thead><tbody id="results"></tbody></table></div>
+    </section>
+    <section class="export" id="export" hidden>
+      <h2>Готовый .env.example</h2>
+      <pre id="result-text"></pre>
+      <button id="copy">Копировать</button> <button id="download">Скачать .env.example</button>
+      <p id="message" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
